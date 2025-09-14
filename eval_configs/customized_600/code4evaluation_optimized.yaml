@@ -1,0 +1,48 @@
+agent:
+  name: EditAgent
+  prompt_path: ${PROJECT_PATH}/chart2code/prompts/DirectAgent/gpt-4o-mini.json
+
+llm:
+  gpt-4-vision-preview:
+    name: gpt
+    engine: gpt-4-vision-preview
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+  gpt-4o:
+    name: gpt
+    engine: gpt-4o
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+  gpt-4o-mini:
+    name: gpt
+    engine: gpt-4o-mini
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+
+run:
+  code4evaluation:
+    name: code4evaluation
+    dataset_dir: ${PROJECT_PATH}/results/customized_600/chartedit_gpt-4o-mini_EditAgent_results
+    original_dataset_dir: ${PROJECT_PATH}/dataset/customized_600
+    generated_dataset_dir: ${PROJECT_PATH}/results/customized_600
+    template_type: "" 
+    result_dir: ${PROJECT_PATH}/results/customized_600/chartedit_gpt-4o-mini_EditAgent_results
+    num_processes: 1  # 减少进程数以降低内存使用
+    batch_size: 1     # 每批处理1个项目，最小化内存使用
+    memory_cleanup_interval: 1   # 每1个项目清理一次内存，最频繁的清理
+    use_optimized_evaluator: true  # 使用优化的评估器

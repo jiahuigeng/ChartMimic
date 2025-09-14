@@ -1,0 +1,59 @@
+agent:
+  name: EditAgent
+  prompt_path: ${PROJECT_PATH}/chart2code/prompts/DirectAgent/gpt-4o-mini.json
+
+llm:
+  gpt-4o:
+    name: gpt
+    engine: gpt-4o
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+  gpt-4o-mini:
+    name: gpt
+    engine: gpt-4o-mini
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+  gemini-pro-vision:
+    name: gemini
+    engine: gemini-pro-vision
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+  claude-3-opus-20240229:
+    name: claude
+    engine: claude-3-opus-20240229
+    context_length: 4096
+    max_tokens: 4096
+    temperature: 0.0
+    top_p: 1
+    retry_delays: 20
+    max_retry_iters: 15
+    stop: []
+
+run:
+  gpt4evaluation:
+    name: gpt4evaluation
+    original_dataset_dir: ${PROJECT_PATH}/dataset/customized_600
+    generated_dataset_dir: ${PROJECT_PATH}/results/customized_600/chartedit_gpt-4o-mini_EditAgent_results
+    template_type: direct
+    num_processes: 20
+    result_dir: ${PROJECT_PATH}/results
+  chartedit:
+    name: chartedit
+    dataset_dir: ${PROJECT_PATH}/dataset/customized_600
+    result_dir: ${PROJECT_PATH}/results/customized_600
+    num_processes: 8
